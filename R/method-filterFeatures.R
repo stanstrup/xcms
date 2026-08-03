@@ -211,7 +211,7 @@ setMethod("filterFeatures",
                     filter = "RsdFilter"),
           function(object, filter, ...){
             .check_index_range(filter@qcIndex, length(object), name = "qcIndex")
-            vals <- featureValues(object, ...)[, filter@qcIndex]
+            vals <- featureValues(object, ...)[, filter@qcIndex, drop = FALSE]
             vals <- rowRsd(x = vals,  na.rm = filter@na.rm, mad = filter@mad)
             fts_idx <- which(vals <= filter@threshold)
             message(length(vals) - length(fts_idx), " features were removed")
@@ -230,7 +230,7 @@ setMethod("filterFeatures",
                     filter = "RsdFilter"),
           function(object, filter, assay = 1){
               .check_index_range(filter@qcIndex, ncol(object), name = "qcIndex")
-              vals <- assay(object, assay)[, filter@qcIndex]
+              vals <- assay(object, assay)[, filter@qcIndex, drop = FALSE]
               vals <- rowRsd(vals, na.rm = filter@na.rm, mad = filter@mad)
               fts_idx <- which(vals <= filter@threshold)
               message(length(vals) - length(fts_idx), " features were removed")
@@ -342,8 +342,8 @@ setMethod("filterFeatures",
               .check_index_range(filter@studyIndex, length(object),
                                  name = "studyIndex")
               .check_index_range(filter@qcIndex, length(object), name = "qcIndex")
-              x <- featureValues(object, ...)[, filter@studyIndex]
-              y <- featureValues(object, ...)[, filter@qcIndex]
+              x <- featureValues(object, ...)[, filter@studyIndex, drop = FALSE]
+              y <- featureValues(object, ...)[, filter@qcIndex, drop = FALSE]
               vals <- rowDratio(x = x, y = y,
                                 na.rm = filter@na.rm,
                                 mad = filter@mad)
@@ -366,8 +366,8 @@ setMethod("filterFeatures",
               .check_index_range(filter@studyIndex, ncol(object),
                                  name = "studyIndex")
               .check_index_range(filter@qcIndex, ncol(object), name = "qcIndex")
-              x <- assay(object, assay)[, filter@studyIndex]
-              y <- assay(object, assay)[, filter@qcIndex]
+              x <- assay(object, assay)[, filter@studyIndex, drop = FALSE]
+              y <- assay(object, assay)[, filter@qcIndex, drop = FALSE]
               vals <- rowDratio(x = x, y = y,
                                 na.rm = filter@na.rm,
                                 mad = filter@mad)
@@ -452,7 +452,7 @@ setMethod("filterFeatures",
               fts_idx <- c()
               for (i in levels(filter@f)){
                   spl_idx <- which(filter@f == i)
-                  vals <- rowPercentMissing(featureValues(object, ...)[, spl_idx])
+                  vals <- rowPercentMissing(featureValues(object, ...)[, spl_idx, drop = FALSE])
                   fts_idx <- c(fts_idx, which(vals <= filter@threshold))
               }
               fts_idx <- sort(unique(fts_idx))
@@ -476,7 +476,7 @@ setMethod("filterFeatures",
               fts_idx <- c()
               for (i in levels(filter@f)){
                   spl_idx <- which(filter@f == i)
-                  vals <- rowPercentMissing(assay(object, assay)[, spl_idx])
+                  vals <- rowPercentMissing(assay(object, assay)[, spl_idx, drop = FALSE])
                   fts_idx <- c(fts_idx, which(vals <= filter@threshold))
               }
               fts_idx <- sort(unique(fts_idx))
@@ -577,8 +577,8 @@ setMethod("filterFeatures",
           function(object, filter, ...){
               .check_index_range(filter@blankIndex, length(object), name = "blankIndex")
               .check_index_range(filter@qcIndex, length(object), name = "qcIndex")
-              x <- featureValues(object, ...)[, filter@qcIndex]
-              y <- featureValues(object, ...)[, filter@blankIndex]
+              x <- featureValues(object, ...)[, filter@qcIndex, drop = FALSE]
+              y <- featureValues(object, ...)[, filter@blankIndex, drop = FALSE]
               vals <- rowBlank(x = x, y = y,
                                na.rm = filter@na.rm,
                                threshold = filter@threshold)
@@ -603,8 +603,8 @@ setMethod("filterFeatures",
               .check_index_range(filter@blankIndex, ncol(object),
                                  name = "blankIndex")
               .check_index_range(filter@qcIndex, ncol(object), name = "qcIndex")
-              x <- assay(object, assay)[, filter@qcIndex]
-              y <- assay(object, assay)[, filter@blankIndex]
+              x <- assay(object, assay)[, filter@qcIndex, drop = FALSE]
+              y <- assay(object, assay)[, filter@blankIndex, drop = FALSE]
               vals <- rowBlank(x = x, y = y,
                                na.rm = filter@na.rm,
                                threshold = filter@threshold)

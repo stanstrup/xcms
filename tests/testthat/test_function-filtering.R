@@ -117,3 +117,28 @@ test_that("BlankFlag", {
                      na.rm = TRUE),
                  sum(rowData(filtered_res)$possible_contaminants, na.rm = TRUE))
 })
+
+test_that("filterFeatures handles single-sample groups (drop = FALSE)", {
+    n <- length(xmse_full)
+    ## A single blank sample must not trigger "dim(X) must have positive length"
+    expect_error(
+        suppressMessages(
+            filterFeatures(xmse_full,
+                           BlankFlag(threshold = 2, qcIndex = seq_len(n - 1),
+                                     blankIndex = n))),
+        NA)
+    ## A single QC and single study sample (D-ratio)
+    expect_error(
+        suppressMessages(
+            filterFeatures(xmse_full,
+                           DratioFilter(threshold = 0.5, qcIndex = 1L,
+                                        studyIndex = 2L))),
+        NA)
+    ## PercentMissing with a group of size 1
+    expect_error(
+        suppressMessages(
+            filterFeatures(xmse_full,
+                           PercentMissingFilter(threshold = 30,
+                                                f = c(rep("A", n - 1), "B")))),
+        NA)
+})
