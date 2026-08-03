@@ -351,11 +351,13 @@ colMax <- function (x, na.rm = FALSE, dims = 1) {
     n <- prod(dn[1:dims])
     dn <- dn[-(1:dims)]
     if (!is.double(x)) x <- as.double(x)
+    if (na.rm) x[is.na(x)] <- -Inf
     z <- .C("ColMax",
             x,
             as.integer(n),
             as.integer(prod(dn)),
             double(prod(dn)),
+            NAOK = na.rm,
             PACKAGE = "xcms")[[4]]
     if (length(dn) > 1) {
         dim(z) <- dn
@@ -376,11 +378,13 @@ rowMax <- function (x, na.rm = FALSE, dims = 1) {
     p <- prod(dn[-(1:dims)])
     dn <- dn[1:dims]
     if (!is.double(x)) x <- as.double(x)
+    if (na.rm) x[is.na(x)] <- -Inf
     z <- .C("RowMax",
             x,
             as.integer(prod(dn)),
             as.integer(p),
             double(prod(dn)),
+            NAOK = na.rm,
             PACKAGE = "xcms")[[4]]
     if (length(dn) > 1) {
         dim(z) <- dn
@@ -401,11 +405,13 @@ which.colMax <- function (x, na.rm = FALSE, dims = 1) {
     n <- prod(dn[1:dims])
     dn <- dn[-(1:dims)]
     if (!is.double(x)) x <- as.double(x)
+    if (na.rm) x[is.na(x)] <- -Inf
     z <- .C("WhichColMax",
             x,
             as.integer(n),
             as.integer(prod(dn)),
             integer(prod(dn)),
+            NAOK = na.rm,
             PACKAGE = "xcms")[[4]]
     if (length(dn) > 1) {
         dim(z) <- dn
@@ -426,11 +432,13 @@ which.rowMax <- function (x, na.rm = FALSE, dims = 1) {
     p <- prod(dn[-(1:dims)])
     dn <- dn[1:dims]
     if (!is.double(x)) x <- as.double(x)
+    if (na.rm) x[is.na(x)] <- -Inf
     z <- .C("WhichRowMax",
             x,
             as.integer(prod(dn)),
             as.integer(p),
             integer(prod(dn)),
+            NAOK = na.rm,
             PACKAGE = "xcms")[[4]]
     if (length(dn) > 1) {
         dim(z) <- dn
