@@ -654,3 +654,19 @@ test_that("binYonX on subsets works", {
     ## Error checks.
     expect_error(binYonX(X, X, nBins = 5L, fromIdx = 1, toIdx = c(2, 3)))
 })
+
+test_that("binYonX accepts integer breaks (issue: as.double(nBins) typo)", {
+    skip_on_os(os = "windows", arch = "i386")
+
+    X <- 1:10
+    ## Integer breaks must be honoured, not silently replaced by nBins.
+    brks_int <- as.integer(c(0, 2, 4, 6, 8, 10))
+    brks_dbl <- as.double(brks_int)
+    ## Before the fix this errored with "argument \"nBins\" is missing"
+    ## because integer breaks were coerced with as.double(nBins).
+    res_int <- binYonX(X, X, breaks = brks_int)
+    res_dbl <- binYonX(X, X, breaks = brks_dbl)
+    expect_equal(res_int$x, res_dbl$x)
+    expect_equal(res_int$y, res_dbl$y)
+    expect_equal(res_int$x, brks_dbl[-length(brks_dbl)] + diff(brks_dbl) / 2)
+})

@@ -231,7 +231,7 @@ binYonX <- function(x, y, breaks, nBins, binSize, binFromX,
         if (shiftByHalfBinSize)
             warning("Argument 'shiftByHalfBinSize' is ignored if 'breaks'",
                     " are provided.")
-        if (!is.double(breaks)) breaks <- as.double(nBins)
+        if (!is.double(breaks)) breaks <- as.double(breaks)
         nBins <- NA_integer_
         binSize <- as.double(NA)
     } else {
