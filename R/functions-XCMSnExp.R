@@ -545,7 +545,7 @@ dropGenericProcessHistory <- function(x, fun) {
             ## maxo
             res[i, "maxo"] <- max(rt_ints, na.rm = TRUE)
             ## into
-            rt_width <- diff(rtim[range_rt])/diff(range_rt)
+            rt_width <- diff(rtim[range_rt]) / max(1L, diff(range_rt))
             res[i, "into"] <- rt_width * sum(rt_ints, na.rm = TRUE)
         } else
             res[i, ] <- rep(NA_real_, ncols)

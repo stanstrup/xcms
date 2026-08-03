@@ -655,7 +655,7 @@
                 rti <- colMax(imat, na.rm = TRUE)
                 max_idx <- which.max(rti)
                 idx_rt_range <- idx_rt[c(1, length(idx_rt))]
-                rt_width <- diff(rt[idx_rt_range]) / diff(idx_rt_range)
+                rt_width <- diff(rt[idx_rt_range]) / max(1L, diff(idx_rt_range))
                 res[i, c("mz", "rt", "into", "maxo")] <- c(
                     weighted.mean(mzs[idx_mz], rowSums(imat), na.rm = TRUE),
                     rt[idx_rt[max_idx]],

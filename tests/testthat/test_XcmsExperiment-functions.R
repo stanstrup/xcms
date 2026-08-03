@@ -314,3 +314,20 @@ test_that(".xmse_combine works", {
 
     expect_error(.xmse_combine(list(a, 3)), "objects accepted")
 })
+
+test_that(".chrom_peak_intensity_matchedFilter does not give NaN into for 1-scan windows", {
+    mkpm <- function(mz, i) cbind(mz = mz, intensity = i)
+    rt <- c(10, 20, 30, 40)
+    x  <- list(mkpm(c(100, 100.1), c(50, 60)), mkpm(c(100, 100.1), c(900, 800)),
+               mkpm(c(100, 100.1), c(40, 30)), mkpm(c(100, 100.1), c(10, 5)))
+    cn <- c("mz", "mzmin", "mzmax", "rt", "rtmin", "rtmax", "into", "maxo",
+            "sn", "sample")
+    ## rt window [19, 21] covers a single scan (rt = 20)
+    pa <- matrix(c(100, 99.9, 100.2, 20, 19, 21), nrow = 1,
+                 dimnames = list("F1", c("mz", "mzmin", "mzmax", "rt",
+                                         "rtmin", "rtmax")))
+    r <- xcms:::.chrom_peak_intensity_matchedFilter(
+        x, rt, pa, cn = cn, sampleIndex = 1L,
+        param = MatchedFilterParam(binSize = 0.2))
+    expect_true(all(is.finite(r[, "into"])))
+})
