@@ -189,6 +189,7 @@ XChromatogram <- function(rtime = numeric(), intensity = numeric(),
     x <- as(Chromatogram(rtime = rtime, intensity = intensity, mz = mz,
                          filterMz = filterMz, precursorMz = precursorMz,
                          productMz = productMz, fromFile = fromFile,
+                         aggregationFun = aggregationFun,
                          msLevel = msLevel), "XChromatogram")
     x@chromPeaks <- chromPeaks
     x@chromPeakData <- chromPeakData

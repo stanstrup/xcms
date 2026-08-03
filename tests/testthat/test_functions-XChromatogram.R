@@ -110,3 +110,15 @@ test_that(".filter_chrom_peaks_keep_top works", {
     res <- .filter_chrom_peaks_keep_top(a, decreasing = TRUE, n = 2)
     expect_equal(chromPeaks(res), chromPeaks(a)[c(1, 3), ])
 })
+
+test_that("XChromatogram forwards aggregationFun to Chromatogram", {
+    x <- XChromatogram(rtime = 1:10, intensity = c(1,2,3,4,5,4,3,2,1,0),
+                       aggregationFun = "max")
+    expect_identical(x@aggregationFun, "max")
+    ## Default (unset) is unchanged: an empty aggregationFun, same as the
+    ## underlying Chromatogram() default (character(0)).
+    x0 <- XChromatogram(rtime = 1:10, intensity = c(1,2,3,4,5,4,3,2,1,0))
+    expect_length(x0@aggregationFun, 0L)
+    expect_identical(x0@aggregationFun, Chromatogram(rtime = 1:10,
+        intensity = as.numeric(c(1,2,3,4,5,4,3,2,1,0)))@aggregationFun)
+})
