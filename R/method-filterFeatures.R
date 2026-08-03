@@ -582,7 +582,7 @@ setMethod("filterFeatures",
               vals <- rowBlank(x = x, y = y,
                                na.rm = filter@na.rm,
                                threshold = filter@threshold)
-              message(sum(vals, na.rm = TRUE) - nrow(featureValues(object)),
+              message(sum(vals, na.rm = TRUE),
                             " features were flagged")
               featureDefinitions(object)$possible_contaminants <- vals
               ph <- XProcessHistory(param = filter,
@@ -608,7 +608,7 @@ setMethod("filterFeatures",
               vals <- rowBlank(x = x, y = y,
                                na.rm = filter@na.rm,
                                threshold = filter@threshold)
-              message(sum(vals, na.rm = TRUE) - length(object),
+              message(sum(vals, na.rm = TRUE),
                       " features were flagged")
               rowData(object)$possible_contaminants <- vals
               object

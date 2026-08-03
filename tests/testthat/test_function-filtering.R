@@ -106,6 +106,13 @@ test_that("BlankFlag", {
     expect_true("possible_contaminants" %in%
                     colnames(featureDefinitions(filtered_xmse)))
 
+    ## the flagged-count message must report the real (non-negative) count,
+    ## not that count minus the total number of features.
+    n_flagged <- sum(featureDefinitions(filtered_xmse)$possible_contaminants,
+                     na.rm = TRUE)
+    expect_message(filterFeatures(xmse_full, filter),
+                   paste0("^", n_flagged, " features were flagged"))
+
     #test in SummarizedExperiment object - using study sample as blanks
     res <- quantify(xmse_full)
     filter <- BlankFlag(qcIndex = res$sample_type == "QC",
