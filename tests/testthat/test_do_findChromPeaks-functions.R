@@ -13,6 +13,12 @@ test_that("do_findPeaks_MSW works", {
                                int = ints[10000:20000],
                                snthresh = 50)
     expect_true(nrow(feats2) > nrow(feats1))
+    ## Window indices are clamped to the spectrum edges, so integrated values
+    ## and m/z boundaries must never be NA (unclamped indexing could give an
+    ## error near the start or a silent NA near the end).
+    expect_true(all(is.finite(feats1[, "into"])))
+    expect_true(all(is.finite(feats1[, "maxo"])))
+    expect_true(all(is.finite(feats1[, c("mzmin", "mzmax")])))
 })
 
 test_that("do_findChromPeaks_centWave works", {

@@ -2110,11 +2110,13 @@ do_findPeaks_MSW <- function(mz, int, snthresh = 3,
 
     sumIntos <- function(into, inpos, scale){
         scale = floor(scale)
-        sum(into[(inpos-scale):(inpos+scale)])
+        idx <- max(1L, inpos - scale):min(length(into), inpos + scale)
+        sum(into[idx])
     }
     maxIntos <- function(into, inpos, scale){
         scale = floor(scale)
-        max(into[(inpos-scale):(inpos+scale)])
+        idx <- max(1L, inpos - scale):min(length(into), inpos + scale)
+        max(into[idx])
     }
     betterPeakInfo <- tuneInPeakInfo(int,
                                      majorPeakInfo)
@@ -2144,8 +2146,8 @@ do_findPeaks_MSW <- function(mz, int, snthresh = 3,
     colnames(peaklist) <- c(basenames)
 
     peaklist[,"mz"] <- mz[peakIndex]
-    peaklist[,"mzmin"] <- mz[(peakIndex - betterPeakInfo$peakScale)]
-    peaklist[,"mzmax"] <- mz[(peakIndex + betterPeakInfo$peakScale)]
+    peaklist[,"mzmin"] <- mz[pmax(1L, peakIndex - betterPeakInfo$peakScale)]
+    peaklist[,"mzmax"] <- mz[pmin(length(mz), peakIndex + betterPeakInfo$peakScale)]
 
     ## peaklist[,"rt"]    <- rep(-1, length(peakIndex))
     ## peaklist[,"rtmin"] <- rep(-1, length(peakIndex))
